@@ -70,6 +70,24 @@ Don't use `mul`; use shifts and additions.
 
 [Template](07-multiply-shift-mixed/template.s) · [Solution](07-multiply-shift-mixed/solution.s)
 
+#### 7''''. Calculate `(a + b + c) * 2 + d - e` using shifts
+
+`f = (a + b + c) * 2 + d - e`
+
+[Template](07-shift-expression-1/template.s) · [Solution](07-shift-expression-1/solution.s)
+
+#### 7'''''. Calculate `3 * a + e * 2 - (d + e)` using shifts
+
+`f = 3 * a + e * 2 - (d + e)`
+
+[Template](07-shift-expression-2/template.s) · [Solution](07-shift-expression-2/solution.s)
+
+#### 7''''''. Calculate `7 * b + (a + c) - d - 6 * b` using shifts
+
+`f = 7 * b + (a + c) - d - 6 * b`
+
+[Template](07-shift-expression-3/template.s) · [Solution](07-shift-expression-3/solution.s)
+
 ### 8. Multiply 2 numbers
 
 `c = a * b`
