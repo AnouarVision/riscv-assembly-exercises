@@ -1,0 +1,219 @@
+\documentclass[12pt,a4paper]{article}
+
+% Lingua e font
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{libertinus}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage{graphicx,booktabs,xcolor,listings,geometry}
+\usepackage{setspace,titlesec,fancyhdr,enumitem,needspace}
+\usepackage{caption}
+\usepackage{hyperref}
+
+% Impaginazione
+\geometry{left=3.2cm,right=3.2cm,top=2.8cm,bottom=3cm,headheight=16pt,headsep=18pt,footskip=25pt}
+\setstretch{1.20}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+
+% Palette
+\definecolor{accent}{HTML}{18324B}
+\definecolor{ink}{HTML}{262626}
+\definecolor{muted}{HTML}{68717A}
+\definecolor{codebg}{HTML}{F3F5F7}
+\definecolor{rulegray}{HTML}{CCD2D8}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={Moltiplicazione mediante shift},pdfsubject={Architettura degli elaboratori}}
+
+% Gerarchia dei titoli
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection.}{0.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .2ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .4ex}{.8ex}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=6pt}
+\renewcommand{\arraystretch}{1.22}
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+
+% Intestazioni e numerazione
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{muted} Moltiplicazione mediante shift}
+\fancyhead[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+
+% Codice Assembly
+\lstdefinestyle{riscv}{
+  basicstyle=\ttfamily\small,keywordstyle=\color{accent}\bfseries,
+  commentstyle=\color{muted}\itshape,backgroundcolor=\color{codebg},
+  frame=none,
+  xleftmargin=8pt,framexleftmargin=6pt,framesep=5pt,
+  aboveskip=12pt,belowskip=12pt,columns=fullflexible,
+  keepspaces=true,showstringspaces=false,breaklines=true,
+  morekeywords={lw,slli,srli,add,sub,li,ecall},morecomment=[l]{\#}
+}
+\lstset{style=riscv}
+
+\begin{document}
+\color{ink}
+
+% Frontespizio
+\begin{titlepage}
+\thispagestyle{empty}
+\noindent{\small\scshape\color{muted} Informatica --- Architettura degli elaboratori}\par
+\vspace{8mm}
+\noindent\textcolor{accent}{\rule{\textwidth}{0.7pt}}\par
+\vspace*{34mm}
+\noindent{\Huge\bfseries\color{accent} Moltiplicazione\\[4pt] mediante shift\par}
+\vspace{7mm}
+\noindent{\Large Dalla rappresentazione binaria\\ all'implementazione in RISC-V\par}
+\vspace{12mm}
+\noindent{\large\itshape Fondamenti matematici e ottimizzazione delle istruzioni\par}
+\vfill
+\noindent\textcolor{accent}{\rule{\textwidth}{0.7pt}}\par
+\vspace{4mm}
+\noindent{\small\color{muted} Appunti di studio \hfill A.A. 2026--2027}\par
+\end{titlepage}
+\setcounter{page}{1}
+\tableofcontents
+\vspace{1em}
+\clearpage
+
+\section{Introduzione}
+La moltiplicazione per una costante in RISC-V può essere eseguita senza l’istruzione \texttt{mul}, sfruttando le potenze di due, gli scorrimenti dei bit e le operazioni di somma e sottrazione. L’obiettivo è ricavare il codice Assembly a partire dal ragionamento matematico.
+\section{Rappresentazione binaria}
+Un numero binario è una somma di potenze di due. Se $b_i\in\{0,1\}$ sono le cifre binarie, allora
+\[
+ x=(b_{n-1}\dots b_1b_0)_2=\sum_{i=0}^{n-1}b_i2^i.
+\]
+Ad esempio, il numero $12$ è rappresentato da $(1100)_2$, perché
+\[12=1\cdot2^3+1\cdot2^2+0\cdot2^1+0\cdot2^0.\]
+\section{Perché lo shift a sinistra moltiplica per due?}
+Nel seguito, la notazione $x\ll k$ indica lo scorrimento logico a sinistra (\textit{Logical Shift Left}, LSL) di $k$ posizioni dei bit del numero $x$, con $k\geq 0$. Il simbolo $\ll$ rappresenta qui un operatore di scorrimento, non una relazione di disuguaglianza. Ad esempio, $12\ll1$ indica uno scorrimento di una posizione verso sinistra della rappresentazione binaria di $12$.
+Uno shift logico a sinistra di una posizione sposta ciascun bit dalla posizione $i$ alla posizione $i+1$ e inserisce uno zero a destra. Il peso di ciascun bit passa quindi da $2^i$ a $2^{i+1}$.
+\[
+ x\ll1=\sum_{i=0}^{n-1}b_i2^{i+1}
+ =2\sum_{i=0}^{n-1}b_i2^i=2x.
+\]
+Più in generale, per $k\geq0$, in assenza di perdita di bit significativi,
+\begin{equation}
+\boxed{x\ll k=x\cdot2^k.}
+\label{eq:shift}
+\end{equation}
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+Operazione & Rappresentazione binaria & Valore decimale\\
+\midrule
+$x$ & \texttt{00001100} & 12\\
+$x\ll1$ & \texttt{00011000} & $12\cdot2=24$\\
+$x\ll2$ & \texttt{00110000} & $12\cdot4=48$\\
+$x\ll3$ & \texttt{01100000} & $12\cdot8=96$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In RISC-V l'istruzione \verb|slli rd, rs1, k| salva in \texttt{rd} il valore di \texttt{rs1} traslato a sinistra di $k$ posizioni. Le rappresentazioni a 8 bit di questi esempi sono illustrative: RV32 usa registri di 32 bit.
+\Needspace{5\baselineskip}
+\begin{lstlisting}
+li a0, 12
+slli t0, a0, 3   # 12 * 8 = 96
+\end{lstlisting}
+\section{Moltiplicazione per una costante non negativa}
+Se il moltiplicatore $m$ non è una potenza di due, lo si può scomporre in una somma di potenze di due e applicare la proprietà distributiva:
+\[
+ m=\sum_i b_i2^i\quad\Longrightarrow\quad
+ xm=\sum_i b_i(x\ll i).
+\]
+Si sommano solamente i termini corrispondenti ai bit uguali a $1$.
+\subsection{Esempio: $12\cdot7$ con somme}
+Poiché $(111)_2=2^2+2^1+2^0$, otteniamo
+\begin{align*}
+12\cdot7 &=12(4+2+1)\\
+ &= (12\ll2)+(12\ll1)+12\\
+ &=48+24+12=84.
+\end{align*}
+\begin{center}
+\begin{tabular}{rcl}
+ & \texttt{00110000} & 48\\
+ & \texttt{00011000} & 24\\
+$+$ & \texttt{00001100} & 12\\\cline{1-2}
+ & \texttt{01010100} & 84
+\end{tabular}
+\end{center}
+\Needspace{5\baselineskip}
+\begin{lstlisting}
+li a0, 12
+slli t0, a0, 1   # 24
+slli t1, a0, 2   # 48
+add a2, a0, t0   # 36
+add a2, a2, t1   # 84
+\end{lstlisting}
+\section{Ottimizzazione mediante sottrazione}
+La scomposizione in potenze di due non deve necessariamente utilizzare solo somme. Per esempio, $7=8-1=2^3-1$.
+\begin{align*}
+12\cdot7 &=12(8-1)\\
+ &= (12\ll3)-12\\
+ &=96-12=84.
+\end{align*}
+\begin{center}
+\begin{tabular}{rcl}
+ & \texttt{01100000} & 96\\
+$-$ & \texttt{00001100} & 12\\\cline{1-2}
+ & \texttt{01010100} & 84
+\end{tabular}
+\end{center}
+\Needspace{5\baselineskip}
+\begin{lstlisting}
+li a0, 12
+slli t0, a0, 3   # 96
+sub a2, t0, a0   # 84
+\end{lstlisting}
+In questo caso si passa da quattro a due istruzioni aritmetiche. La regola generale è
+\begin{equation}
+\boxed{x(2^k-1)=(x\ll k)-x.}
+\label{eq:sub}
+\end{equation}
+\section{Esempi di scomposizione}
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+$m$ & Scomposizione & Espressione equivalente a $xm$\\
+\midrule
+2 & $2^1$ & $x\ll1$\\
+3 & $2^1+1$ & $(x\ll1)+x$\\
+5 & $2^2+1$ & $(x\ll2)+x$\\
+6 & $2^2+2^1$ & $(x\ll2)+(x\ll1)$\\
+7 & $2^3-1$ & $(x\ll3)-x$\\
+10 & $2^3+2^1$ & $(x\ll3)+(x\ll1)$\\
+13 & $2^3+2^2+1$ & $(x\ll3)+(x\ll2)+x$\\
+15 & $2^4-1$ & $(x\ll4)-x$\\
+31 & $2^5-1$ & $(x\ll5)-x$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section{Esempio completo in RISC-V}
+\Needspace{5\baselineskip}
+\begin{lstlisting}
+.data
+a: .word 12
+b: .word 7
+c: .word 0
+
+.text
+lw a0, a
+slli t0, a0, 3
+sub a2, t0, a0
+
+li a7, 10
+ecall
+\end{lstlisting}
+Il risultato, pari a $84$, viene conservato nel registro \texttt{a2}. La variabile \texttt{c} rimane invariata in memoria. La variabile \texttt{b} non viene letta: il valore $7$ è già incorporato nella strategia matematica. Se \texttt{b} cambiasse, il programma non calcolerebbe automaticamente il nuovo prodotto. Per un moltiplicatore generico occorre un algoritmo che esamini i suoi bit, come Shift and Add.
+\section{Limiti}
+In RV32 lo shift immediato accetta valori da 0 a 31; le operazioni aritmetiche sui registri conservano i 32 bit meno significativi. In caso di overflow, l'identità va intesa modulo $2^{32}$, non come uguaglianza tra interi illimitati.
+
+\end{document}

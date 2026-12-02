@@ -1,11 +1,10 @@
 # Chapter 1: Arithmetic Operations
 
-These exercises introduce integer addition and subtraction in RISC-V. Open the
+These exercises introduce arithmetic operations in RISC-V. Open the
 linked template for each exercise, complete it and run it in RIPES. Use the
 specified registers for inputs and results. Pseudo-instructions such as `li`
-may be used when helpful; the exercises focus on basic addition and
-subtraction. Each exercise has its own folder, named with its number and topic,
-containing a template for you to complete and a solution file.
+may be used when helpful. Each exercise has its own folder, named with its
+number and topic, containing a template for you to complete and a solution file.
 
 ## Exercises
 
@@ -44,3 +43,37 @@ containing a template for you to complete and a solution file.
 `a = (a + 11) - 4`
 
 [Template](06-update-a-value/template.s) · [Solution](06-update-a-value/solution.s)
+
+### 7. Multiply 2 numbers using shifts
+
+`c = a * b`
+
+Don't use `mul`; use shifts and additions.
+
+[Template](07-multiply-shift/template.s) · [Solution](07-multiply-shift/solution.s) · [Read the PDF](07-multiply-shift/RiscV_moltiplicazione_con_shift.pdf)
+
+#### 7'. Multiply 12 by 6 using shifts
+
+`c = 12 * 6`
+
+[Template](07-multiply-shift-12x6/template.s) · [Solution](07-multiply-shift-12x6/solution.s)
+
+#### 7''. Multiply negative numbers using shifts
+
+`c = (-12) * (-6)`
+
+[Template](07-multiply-shift-negative/template.s) · [Solution](07-multiply-shift-negative/solution.s)
+
+#### 7'''. Multiply one positive and one negative number using shifts
+
+`c = 12 * (-6)`
+
+[Template](07-multiply-shift-mixed/template.s) · [Solution](07-multiply-shift-mixed/solution.s)
+
+### 8. Multiply 2 numbers
+
+`c = a * b`
+
+Use the `mul` instruction.
+
+[Template](08-multiply-mul/template.s) · [Solution](08-multiply-mul/solution.s)
