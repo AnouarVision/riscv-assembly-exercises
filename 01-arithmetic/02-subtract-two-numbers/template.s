@@ -1,6 +1,14 @@
-.globl main
-.text
+.data
+a: .word 25
+b: .word 9
+result: .word 0
 
-main:
-    # TODO: Load 25 into a0 and 9 into a1.
-    # TODO: Subtract a1 from a0 and leave the result in a2.
+.text
+lw a0, a
+lw a1, b
+lw a2, result
+
+# TODO: Subtract a1 from a0 and leave the result in a2.
+
+li a7, 10  # Codice syscall per uscire (exit)
+ecall

@@ -1,7 +1,13 @@
-.globl main
-.text
+.data
+a: .word 21
+result: .word 0
 
-main:
-    # TODO: Load 21 into a0.
-    # TODO: Increase the value by 11, then decrease it by 4.
-    # TODO: Leave the final value in a1.
+.text
+lw a0, a
+lw a1, result
+
+# TODO: Increase a0 by 11, then decrease the result by 4.
+# TODO: Leave the final value in a1.
+
+li a7, 10  # Codice syscall per uscire (exit)
+ecall

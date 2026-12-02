@@ -1,6 +1,16 @@
-.globl main
-.text
+.data
+a: .word 8
+b: .word 13
+c: .word 4
+result: .word 0
 
-main:
-    # TODO: Load 8 into a0, 13 into a1, and 4 into a2.
-    # TODO: Add the values and leave the result in a3.
+.text
+lw a0, a
+lw a1, b
+lw a2, c
+lw a3, result
+
+# TODO: Add the values and leave the result in a3.
+
+li a7, 10  # Codice syscall per uscire (exit)
+ecall

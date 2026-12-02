@@ -1,6 +1,11 @@
-.globl main
-.text
+.data
+# TODO: Define the word values a = 12 and b = 7.
 
-main:
-    # TODO: Load 12 into a0 and 7 into a1.
-    # TODO: Add the values and leave the result in a2.
+.text
+lw a0, a
+lw a1, b
+
+# TODO: Add a0 and a1 and leave the result in a2.
+
+li a7, 10  # Codice syscall per uscire (exit)
+ecall
