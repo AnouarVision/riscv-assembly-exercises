@@ -95,3 +95,21 @@ Don't use `mul`; use shifts and additions.
 Use the `mul` instruction.
 
 [Template](08-multiply-mul/template.s) · [Solution](08-multiply-mul/solution.s)
+
+### 9. Calculate `(a + b) * 16` using shifts
+
+Store `a` in `a3`, `b` in `a1` and the result in `a0`.
+
+[Template](09-shift-expression-a-plus-b-times-16/template.s) · [Solution](09-shift-expression-a-plus-b-times-16/solution.s)
+
+### 10. Calculate `c + (a - b) / 2` using shifts
+
+Store `a` in `a3`, `b` in `a1`, `c` in `a2` and the result in `a0`.
+
+[Template](10-shift-expression-c-plus-half-a-minus-b/template.s) · [Solution](10-shift-expression-c-plus-half-a-minus-b/solution.s)
+
+### 11. Calculate `a * 20` using shifts
+
+Store `a` in `a3` and the result in `a0`. Decompose `20` as `16 + 4`.
+
+[Template](11-shift-expression-a-times-20/template.s) · [Solution](11-shift-expression-a-times-20/solution.s)
