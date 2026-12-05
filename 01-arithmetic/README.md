@@ -113,3 +113,27 @@ Store `a` in `a3`, `b` in `a1`, `c` in `a2` and the result in `a0`.
 Store `a` in `a3` and the result in `a0`. Decompose `20` as `16 + 4`.
 
 [Template](11-shift-expression-a-times-20/template.s) · [Solution](11-shift-expression-a-times-20/solution.s)
+
+### 12. Divide a positive number using `srli`
+
+`c = 24 / 8`
+
+Because `8 = 2^3`, use `srli 3`. `srli` fills the leftmost bits with zeros.
+
+[Template](12-divide-positive-number-by-shift/template.s) · [Solution](12-divide-positive-number-by-shift/solution.s)
+
+### 13. Divide a negative number using `srai`
+
+`c = -24 / 8`
+
+Because `8 = 2^3`, use `srai 3`. `srai` preserves the sign of a negative number.
+
+[Template](13-divide-negative-number-by-shift/template.s) · [Solution](13-divide-negative-number-by-shift/solution.s)
+
+### 14. Compare `srli` and `srai`
+
+Calculate `-16 >> 1` with both instructions and compare the results.
+
+`srli` is a logical shift and fills with zeros. `srai` is an arithmetic shift and preserves the sign.
+
+[Template](14-compare-srli-srai/template.s) · [Solution](14-compare-srli-srai/solution.s)
