@@ -21,7 +21,11 @@ architecture (ISA) and low-level programming.
 - Stack management
 - Recursion
 
-## Chapters
+## Theory chapters
+
+- [Chapter 1: Assembly RISC-V fundamentals and applications](theory/Assembly_RISCV_Chapter1.pdf)
+
+## Exercise chapters
 
 - [Chapter 1: Arithmetic operations](01-arithmetic/README.md)
 
