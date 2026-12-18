@@ -1,47 +1,57 @@
 # RISC-V Assembly Exercises
 
-A collection of RISC-V assembly exercises for the Computer Architecture course
-of the Bachelor's Degree in Computer Science (L-31) at the University of
-Florence.
+![Course](https://img.shields.io/badge/course-computer%20architecture-2563eb)
+![Subject](https://img.shields.io/badge/subject-assembly-7c3aed)
+![In Progress](https://img.shields.io/badge/status-in%20progress-eab308)
 
-## Overview
+Assembly exercises and lecture notes for the **Computer Architecture** course in the Bachelor's degree in Computer Science (L-31) at the University of Florence (UniFi).
 
-The exercises explore computer architecture, the RISC-V instruction set
-architecture (ISA) and low-level programming.
+The project explores the RISC-V instruction set architecture (RV32I) and low-level programming through theory, worked examples and practical exercises for the RIPES RISC-V simulator.
 
-## Topics
+## Study Material
 
-- Arithmetic instructions
-- Logical and bitwise operations
-- Registers and memory
-- Conditional branching
-- Loops and control flow
-- Arrays and data structures
-- Functions and calling conventions
-- Stack management
-- Recursion
+| Chapter | Contents | Extended syllabus |
+|---|---|---|
+| [Chapter 1: Assembly RISC-V fundamentals and applications (PDF)](theory/Assembly_RISCV_Chapter1.pdf) | Foundations of RISC-V assembly | Instruction formats, registers, memory, arithmetic instructions, shifts, logical operations and basic RV32I applications |
+| [Chapter 2: Control flow and array management (PDF)](theory/Assembly_RISCV_Chapter2.pdf) | Control flow and array management | Branches and jumps, `if-else` statements, `for` and `while` loops, memory addressing, byte and word arrays, machine encoding and worked exercises |
 
-## Theory chapters
+## Exercise Chapters
 
-- [Chapter 1: Assembly RISC-V fundamentals and applications](theory/Assembly_RISCV_Chapter1.pdf)
+| Chapter | Contents | Exercises |
+|---|---|---|
+| [Chapter 1: Arithmetic operations](01-arithmetic/CHAPTER1.md) | Arithmetic instructions, shifts and logical operations | Addition, subtraction, arithmetic expressions, shifts, multiplication and division using shifts |
+| [Chapter 2: Control flow and arrays](02-control-flow-and-arrays/CHAPTER2.md) | Branches, loops and memory arrays | Translating `for` loops and managing control flow in RISC-V assembly |
 
-## Exercise chapters
+## Academic Notes
 
-- [Chapter 1: Arithmetic operations](01-arithmetic/README.md)
+The study material focuses on:
 
-## Running the exercises
+- RV32I registers and instruction formats
+- Signed and unsigned arithmetic
+- Branches, jumps and control flow
+- Memory addressing and array processing
+- Assembly-to-machine-code translation
+- Worked examples and consolidation exercises
+- Verification in the RIPES simulator
+
+## Running the Exercises
 
 The exercises are intended to be run with the [RIPES RISC-V simulator](https://github.com/mortbopet/Ripes).
 
 1. Open an exercise's `.s` source file in RIPES.
 2. Assemble the program.
-3. Run it or step through the instructions, inspecting registers and memory as needed.
+3. Run it or step through the instructions.
+4. Inspect registers and memory to verify the result.
+
+## Project Status
+
+This repository is an ongoing academic project, progressively updated as the Computer Architecture course advances.
 
 ## Purpose
 
-These exercises support my learning by helping me to:
+These exercises support learning by helping to:
 
-- Strengthen my understanding of computer architecture.
+- Strengthen understanding of computer architecture.
 - Develop low-level programming skills.
 - Understand the interaction between software and hardware.
 - Prepare for the Computer Architecture exam.
